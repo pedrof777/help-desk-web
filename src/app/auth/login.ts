@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from './auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -19,6 +20,7 @@ import { AuthService } from './auth.service';
 })
 export class Login {
   private auth = inject(AuthService);
+  private router = inject(Router);
 
   email = '';
   senha = '';
@@ -26,7 +28,7 @@ export class Login {
 
   entrar() {
     this.auth.login(this.email, this.senha).subscribe({
-      next: () => this.mensagem.set('Login feito!'),
+      next: () => this.router.navigateByUrl('/tickets'),
       error: (err) =>
         this.mensagem.set(
           err.status === 401 ? 'E-mail ou senha inválidos' : 'Erro ao conectar na API',

@@ -17,4 +17,8 @@ export class TicketService {
   listar() {
     return this.http.get<Ticket[]>('http://localhost:8080/tickets');
   }
+
+  criar(titulo: string, prioridade: string) {
+    return this.http.post<Ticket>('http://localhost:8080/tickets', { titulo, prioridade });
+  }
 }

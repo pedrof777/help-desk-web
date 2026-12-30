@@ -29,6 +29,14 @@ import { FormsModule } from '@angular/forms';
         <li>
           #{{ t.id }} {{ t.titulo }} | {{ t.prioridade }} | {{ t.status }} | SLA:
           {{ t.prazoSla | date: 'dd/MM HH:mm' }}
+
+          @if (t.status === 'ABERTO') {
+            <button (click)="mudarStatus(t.id, 'EM_ATENDIMENTO')">Atender</button>
+          }
+          @if (t.status === 'EM_ATENDIMENTO') {
+            <button (click)="mudarStatus(t.id, 'RESOLVIDO')">Resolver</button>
+            <button (click)="mudarStatus(t.id, 'ABERTO')">Reabrir</button>
+          }
         </li>
       } @empty {
         <li>Nenhum chamado.</li>
@@ -65,6 +73,14 @@ export class TicketList {
         this.carregar();
       },
       error: () => this.erro.set('Não foi possível criar o chamado'),
+    });
+  }
+
+  mudarStatus(id: number, status: string) {
+    this.erro.set('');
+    this.service.mudarStatus(id, status).subscribe({
+      next: () => this.carregar(),
+      error: () => this.erro.set('Não foi possível mudar o status'),
     });
   }
 }

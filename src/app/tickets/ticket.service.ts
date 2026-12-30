@@ -21,4 +21,8 @@ export class TicketService {
   criar(titulo: string, prioridade: string) {
     return this.http.post<Ticket>('http://localhost:8080/tickets', { titulo, prioridade });
   }
+
+  mudarStatus(id: number, status: string) {
+    return this.http.patch<Ticket>(`http://localhost:8080/tickets/${id}/status`, { status });
+  }
 }

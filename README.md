@@ -2,6 +2,9 @@
 
 Front-end em Angular para a [Helpdesk API](https://github.com/pedrof777/help-desk) (Java 21 + Spring Boot).
 
+![Tela de chamados](docs/tela-login.png)
+![Tela de chamados](docs/tela-chamados.png)
+
 ## Funcionalidades
 
 - Login com JWT

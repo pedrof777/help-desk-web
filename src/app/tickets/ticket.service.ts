@@ -14,8 +14,9 @@ export interface Ticket {
 export class TicketService {
   private http = inject(HttpClient);
 
-  listar() {
-    return this.http.get<Ticket[]>('http://localhost:8080/tickets');
+  listar(status = '') {
+    const params: Record<string, string> = status ? { status } : {};
+    return this.http.get<Ticket[]>('http://localhost:8080/tickets', { params });
   }
 
   criar(titulo: string, prioridade: string) {

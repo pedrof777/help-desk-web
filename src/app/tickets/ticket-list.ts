@@ -2,12 +2,22 @@ import { DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { Ticket, TicketService } from './ticket.service';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-ticket-list',
   imports: [DatePipe, FormsModule],
   template: `
     <h1>Chamados</h1>
+
+    <button (click)="sair()">Sair</button>
+
+    <select name="filtro" [(ngModel)]="filtro" (ngModelChange)="carregar()">
+      <option value="">Todos</option>
+      <option value="ABERTO">Abertos</option>
+      <option value="EM_ATENDIMENTO">Em atendimento</option>
+      <option value="RESOLVIDO">Resolvido</option>
+    </select>
 
     <form (ngSubmit)="criar()">
       <input name="titulo" placeholder="Título" [(ngModel)]="titulo" maxlength="150" required />
@@ -46,18 +56,20 @@ import { FormsModule } from '@angular/forms';
 })
 export class TicketList {
   private service = inject(TicketService);
+  private router = inject(Router);
 
   tickets = signal<Ticket[]>([]);
   erro = signal('');
   titulo = '';
   prioridade = 'MEDIA';
+  filtro = '';
 
   constructor() {
     this.carregar();
   }
 
   carregar() {
-    this.service.listar().subscribe({
+    this.service.listar(this.filtro).subscribe({
       next: (lista) => this.tickets.set(lista),
       error: () => this.erro.set('Não foi possível carregar os chamados '),
     });
@@ -82,5 +94,10 @@ export class TicketList {
       next: () => this.carregar(),
       error: () => this.erro.set('Não foi possível mudar o status'),
     });
+  }
+
+  sair() {
+    localStorage.removeItem('token');
+    this.router.navigateByUrl('/login');
   }
 }
